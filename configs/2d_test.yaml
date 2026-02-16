@@ -1,0 +1,31 @@
+# Lightweight 2D config for quick test runs / CI.
+# Small network (2 hidden layers of 20), coarse grid (10x10), and only 10
+# training iterations. Just checks that the 2D pipeline doesn't crash.
+
+experiment_name: "2D_Diffusion_Test"
+problem_type: "2d"
+
+physics:
+  diffusion_coeff: 0.1
+  domain_x: [0.0, 1.0]
+  domain_y: [0.0, 1.0]
+  domain_t: [0.0, 1.0]
+
+model:
+  layer_sizes: [3, 20, 20, 1]
+  activation: "tanh"
+  init_gain: 1.0
+
+data:
+  n_collocation: 100
+  n_initial: 20
+  random_seed: 31
+  nx: 10
+  ny: 10
+  nt: 10
+
+training:
+  max_iter: 10
+  learning_rate: 0.001
+  log_interval: 1
+  save_interval: 10

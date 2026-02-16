@@ -1,0 +1,33 @@
+# Configuration for 2D diffusion (heat equation) PINN training.
+# Similar to 1d.yaml but with an extra spatial dimension. The network is larger
+# (13 hidden layers of 50 neurons) because 2D problems need more capacity.
+# Input is [x, y, t] -> u. Trains for 35k iterations since convergence is
+# slower in 2D. Grid resolution (nx, ny) controls the FDM comparison mesh.
+
+experiment_name: "2D_Diffusion_Feb2026"
+problem_type: "2d"
+
+physics:
+  diffusion_coeff: 0.1
+  domain_x: [0.0, 1.0]
+  domain_y: [0.0, 1.0]
+  domain_t: [0.0, 1.0]
+
+model:
+  layer_sizes: [3, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 1]
+  activation: "tanh"
+  init_gain: 1.0
+
+data:
+  n_collocation: 10000 
+  n_initial: 500      
+  random_seed: 31
+  nx: 30
+  ny: 30
+  nt: 50
+
+training:
+  max_iter: 35000    
+  learning_rate: 0.0001
+  log_interval: 100
+  save_interval: 1000

@@ -1,0 +1,151 @@
+<!--
+  HgMAP Web Application
+
+  Upload before/after photos of an LSPR sensor strip to estimate mercury
+  concentration. The app extracts color, converts to wavelength, and applies
+  calibration data from our FDTD simulations. No external JS libraries used.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="HgMAP — Detect mercury concentration in water using smartphone-based LSPR colorimetric analysis. Upload sensor strip photos, get instant results." />
+  <title>HgMAP — Mercury Detection</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
+</head>
+
+<body>
+  <div class="app-container">
+
+    <header class="app-header">
+      <h1 class="app-title">HgMAP</h1>
+      <p class="app-subtitle">
+        Smartphone-based mercury detection using LSPR colorimetric analysis.
+        Upload before &amp; after sensor strip photos to measure Hg²⁺ concentration.
+      </p>
+    </header>
+
+
+
+    <section class="upload-section">
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <h3>Before</h3>
+        </div>
+        <div class="upload-area" id="before-upload-area">
+          <input type="file" id="before-input" accept="image/*" capture="environment" />
+          <div class="upload-placeholder" id="before-placeholder">
+            <p>Upload baseline image</p>
+          </div>
+          <canvas id="before-canvas"></canvas>
+          <button class="crop-confirm-btn" id="before-confirm" disabled>
+            Confirm Selection
+          </button>
+        </div>
+        <div class="color-preview" id="before-color-preview">
+          <div class="color-swatch"></div>
+          <div class="color-info"></div>
+        </div>
+      </div>
+
+      <div class="upload-card">
+        <div class="upload-card-header">
+          <h3>After</h3>
+        </div>
+        <div class="upload-area" id="after-upload-area">
+          <input type="file" id="after-input" accept="image/*" capture="environment" />
+          <div class="upload-placeholder" id="after-placeholder">
+            <p>Upload sample image</p>
+          </div>
+          <canvas id="after-canvas"></canvas>
+          <button class="crop-confirm-btn" id="after-confirm" disabled>
+            Confirm Selection
+          </button>
+        </div>
+        <div class="color-preview" id="after-color-preview">
+          <div class="color-swatch"></div>
+          <div class="color-info"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="analyze-wrapper">
+      <button class="analyze-btn" id="analyze-btn" disabled>
+        Analyze Mercury Concentration
+      </button>
+    </div>
+
+    <section class="results-section" id="results-section">
+      <div class="results-header">
+        <h2>Analysis Results</h2>
+        <p>Based on MEEP FDTD calibration curve</p>
+      </div>
+
+      <div class="results-grid">
+
+        <div class="result-card">
+          <h4>Wavelength Analysis</h4>
+          <div class="wavelength-detail">
+            <div class="wl-row">
+              <span class="wl-label">
+                <span class="result-swatch" id="result-before-swatch"
+                  style="width:16px;height:16px;border-radius:4px;display:inline-block;"></span>
+                Before
+              </span>
+              <span class="wl-value" id="before-wl">—</span>
+            </div>
+            <div class="wl-row">
+              <span class="wl-label">
+                <span class="result-swatch" id="result-after-swatch"
+                  style="width:16px;height:16px;border-radius:4px;display:inline-block;"></span>
+                After
+              </span>
+              <span class="wl-value" id="after-wl">—</span>
+            </div>
+            <div class="wl-row delta-row">
+              <span class="wl-label">Δλ Shift</span>
+              <span class="wl-value" id="delta-wl">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h4>Mercury Concentration</h4>
+          <div class="concentration-display">
+            <div class="conc-number" id="concentration-value">—</div>
+            <div class="conc-unit">nM Hg²⁺</div>
+            <div>
+              <span class="risk-badge" id="risk-badge" style="display:none;"></span>
+            </div>
+            <p class="risk-description" id="risk-description"></p>
+          </div>
+        </div>
+
+        <div class="result-card full-width">
+          <h4>Calibration Curve</h4>
+          <div class="cal-chart-wrapper">
+            <canvas id="cal-chart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+
+
+
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

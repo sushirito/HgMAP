@@ -1,0 +1,30 @@
+# Lightweight 1D config for quick test runs / CI.
+# Tiny network (2 hidden layers of 16), only 100 collocation points, and 10
+# training iterations. Just verifies that the training pipeline
+# runs without crashing.
+
+experiment_name: "1D_Diffusion_Test"
+problem_type: "1d"
+
+physics:
+  diffusion_coeff: 0.1
+  c0: 1.0
+  domain_x: [0.0, 1.0]
+  domain_t: [0.0, 1.0]
+
+model:
+  layer_sizes: [2, 16, 16, 1]
+  activation: "tanh"
+  init_gain: 1.0
+
+data:
+  n_collocation: 100
+  n_dirichlet: 20
+  n_neumann: 20
+  random_seed: 31
+
+training:
+  max_iter: 10
+  learning_rate: 1.0e-3
+  log_interval: 1
+  save_interval: 10

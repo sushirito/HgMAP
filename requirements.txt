@@ -1,0 +1,9 @@
+torch
+numpy
+matplotlib
+pyDOE
+pyyaml
+scipy
+scikit-learn
+meep
+h5py
